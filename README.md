@@ -135,10 +135,67 @@ iStanding（アイ・スタンディング）は、デスクワーカーの「�
 
 ---
 
-## 💎 こだわり・工夫した点
+## **画面遷移図**
 
-### インフラ制約に伴う技術選定の最適化（Solid Queue ➔ Sidekiq ➔ GoodJobへの進化）
-* **背景と当初の狙い:**
-  本アプリは当初、Rails 8の標準機能であるDBベースの非同期処理「Solid Queue」を活用し、追加インフラなしの構成で開発をスタートしました。
-* **直面した課題とSidekiq時代の限界:**
-  デプロイ先であるRenderの無料枠（メモリ512MB制限）において、Solid Queueの常駐プロセス（Supervisor/Worker等）がメモリを激しく圧迫
+画面遷移図[Figma](https://www.figma.com/design/JKk9gF7VlIXwZ6NmctJhtm/iStandiing?node-id=3-9&t=kKzcKVxdmVC17r2o-1)
+
+## **ER 図**
+
+```mermaid
+erDiagram
+    users {
+        bigint id PK
+        string username
+        string email
+        string encrypted_password
+        string endpoint
+        string p256dh
+        string auth
+        string reset_password_token
+        string provider
+        string uid
+        boolean admin
+        integer hp
+        datetime reset_password_sent_at
+        datetime remember_created_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    sitting_sessions {
+        bigint id PK
+        bigint user_id FK
+        integer duration
+        integer status
+        datetime start_at
+        datetime notify_at
+        boolean notified
+        datetime created_at
+        datetime updated_at
+    }
+
+    exercises {
+        bigint id PK
+        string name
+        text benefits
+        text instructions
+        integer category
+        string cloudinary_public_id
+        datetime created_at
+        datetime updated_at
+    }
+
+    activity_logs {
+        bigint id PK
+        bigint user_id FK
+        bigint exercise_id FK
+        bigint sitting_session_id FK
+        datetime created_at
+        datetime updated_at
+    }
+
+    users ||--o{ sitting_sessions : "has many"
+    users ||--o{ activity_logs : "has many"
+    sitting_sessions ||--o{ activity_logs : "has many"
+    exercises ||--o{ activity_logs : "has many"
+```
