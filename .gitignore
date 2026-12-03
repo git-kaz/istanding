@@ -39,3 +39,5 @@
 
 /node_modules
 backup.dump
+repomix-output.xml
+.DS_Store
