@@ -13,9 +13,6 @@ application.register("dropdown", DropdownController)
 import ExerciseTimerController from "./exercise_timer_controller"
 application.register("exercise-timer", ExerciseTimerController)
 
-import HelloController from "./hello_controller"
-application.register("hello", HelloController)
-
 import HistoryController from "./history_controller"
 application.register("history", HistoryController)
 

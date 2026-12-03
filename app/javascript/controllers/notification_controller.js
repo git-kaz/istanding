@@ -16,7 +16,6 @@ export default class extends Controller {
 
 
   async subscribe() {
-    console.log("Starting subscribe...");
     try {
       
       await navigator.serviceWorker.register('/service-worker.js');
@@ -34,7 +33,7 @@ export default class extends Controller {
       console.log("Push通知が有効になりました")
     } catch (error) {
       console.error("Push購読に失敗しました")
-      alert("通知許可ができませんした。ブラウザの設定を確認してください")
+      alert("通知許可ができませんでした。ブラウザの設定を確認してください")
     }
   }
   //サーバーへajaxで情報送信

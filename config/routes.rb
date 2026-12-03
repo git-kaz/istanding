@@ -44,7 +44,7 @@ Rails.application.routes.draw do
   get "privacy", to: "pages#privacy"
 
   # OGP
-  get "ogp/:index", to: "ogp_images#show", as: :ogp_image, constraints: { text: /[^\/]+/ } # スラッシュ以外は許可
+  get "ogp/:index", to: "ogp_images#show", as: :ogp_image
 
   # PWA
   get "/manifest.json", to: "rails/pwa#manifest", as: :pwa_manifest

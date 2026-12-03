@@ -50,3 +50,5 @@
 /.dockerignore
 /Dockerfile*
 backup.dump
+repomix-output.xml
+.DS_Store
